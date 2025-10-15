@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.3",
+    "@vitejs/plugin-react": "^4.3.2",
+    "axios": "^1.12.2",
+    "dotenv": "^17.2.3",
+    "react-query": "^3.39.3",
+    "react-router-dom": "^7.9.4",
+    "vite": "^5.3.5"
+  }
+}
