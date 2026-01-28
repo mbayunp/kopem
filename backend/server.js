@@ -1,30 +1,34 @@
+// server.js atau index.js
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import sequelize from "./config/db.js";
-import authRoutes from "./routes/authRoutes.js";
-import userRoutes from "./routes/userRoutes.js";
-import programRoutes from "./routes/programRoutes.js";
-
 dotenv.config();
-const app = express();
 
-app.use(cors());
+import sequelize from "./config/db.js";
+
+// --- IMPORT MODEL DI SINI AGAR SYNC BERJALAN ---
+import User from "./models/User.js";
+import Post from "./models/Post.js"; 
+import Article from "./models/Article.js";
+// ----------------------------------------------
+
+import authRoutes from "./routes/authRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
+import articleRoutes from "./routes/articleRoutes.js";
+
+const app = express();
+app.use(cors({ credentials: true, origin: 'http://localhost:5173' }));
 app.use(express.json());
 
-// Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/programs", programRoutes);
+app.use("/api/posts", postRoutes);
+app.use("/api/articles", articleRoutes);
 
-// Tes koneksi + sinkronisasi database
-sequelize.authenticate()
-  .then(() => console.log("✅ Database connected"))
-  .catch((err) => console.error("❌ Database error:", err));
+// Jalankan sinkronisasi
+sequelize.sync()
+  .then(() => {
+    console.log("✅ Database & All Tables Synced");
+  })
+  .catch((err) => console.log("❌ Sync Error: " + err.message));
 
-sequelize.sync({ alter: true }) // <— ini penting
-  .then(() => console.log("✅ Tables synced"))
-  .catch((err) => console.error("❌ Sync error:", err));
-
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(5000, () => console.log("Server running on port 5000"));

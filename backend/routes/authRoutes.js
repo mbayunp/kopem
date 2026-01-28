@@ -1,11 +1,11 @@
 import express from "express";
-import { login, getProfile, updateProfile, refreshToken } from "../controllers/authController.js";
+import { login, register, getProfile } from "../controllers/authController.js";
+import { authMiddleware } from "../controllers/authController.js";
 
 const router = express.Router();
 
-router.post("/login", login);
-router.get("/profile", getProfile);
-router.put("/profile", updateProfile);
-router.post("/refresh-token", refreshToken);
+router.post("/register", register);
+router.post("/login", login); 
+router.get("/profile", authMiddleware, getProfile);
 
 export default router;

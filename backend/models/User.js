@@ -25,6 +25,8 @@ const User = sequelize.define("User", {
     allowNull: false,
     defaultValue: "siswa",
   },
+}, {
+  freezeTableName: true // Menjaga nama tabel tetap 'User' dan tidak menjadi 'Users'
 });
 
 export default User;
