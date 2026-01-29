@@ -51,12 +51,6 @@ export default function MIPage() {
             <p className="text-slate-600 leading-relaxed text-lg max-w-lg">
               Membentuk generasi cerdas berakhlakul karimah melalui kurikulum yang mengintegrasikan ilmu agama dan ilmu pengetahuan umum.
             </p>
-/* This code snippet is rendering a flex container with a gap of 4 units between its child elements.
-Inside this container, there are two buttons wrapped in a Link component from React Router. The
-first button is for "Pendaftaran" (Registration) with a green background, white text color, rounded
-corners, and some hover effects. The second button is for "Profil Sekolah" (School Profile) with a
-green border, green text color, rounded corners, and hover effects as well. These buttons are styled
-using tailwind CSS classes to achieve the desired visual appearance and interactivity. */
             <div className="flex gap-4">
             <Link
               to="/pendaftaran"
@@ -66,9 +60,13 @@ using tailwind CSS classes to achieve the desired visual appearance and interact
                 Pendaftaran
               </button>
               </Link>
+              <Link
+              to="/mi/id"
+            >
               <button className="border-2 border-green-600 text-green-600 px-8 py-3 rounded-2xl font-bold hover:bg-green-50 transition-all">
                 Profil Sekolah
               </button>
+              </Link>
             </div>
           </div>
 

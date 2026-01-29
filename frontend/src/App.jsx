@@ -15,7 +15,9 @@ import RegisterPage from "./pages/RegisterPage";
 import Pendaftaran from "./pages/Pendaftaran";
 import VerifikasiBerkas from "./pages/VerifikasiBerkas";
 import Pembayaran from "./pages/Pembayaran";
-
+import MIDetail from "./pages/MIDetail";
+import RADetail from "./pages/RADetail";
+import NotFound from "./pages/NotFound";
 // Import Komponen
 import Footer from "./components/Footer";
 import PrivateRoute from "./components/PrivateRoute";
@@ -45,6 +47,8 @@ const LayoutContent = () => {
           <Route path="/pendaftaran" element={<Pendaftaran />} />
           <Route path="/verifikasi-berkas" element={<VerifikasiBerkas />} />
           <Route path="/pembayaran" element={<Pembayaran />} />
+          <Route path="/mi/id" element={<MIDetail />} />
+          <Route path="/ra/id" element={<RADetail />} />
 
           {/* Rute Terproteksi Admin */}
           <Route
@@ -63,6 +67,7 @@ const LayoutContent = () => {
               </PrivateRoute>
             }
           />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

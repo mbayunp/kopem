@@ -2,7 +2,9 @@ import Post from "../models/Post.js";
 
 export const getPosts = async (req, res) => {
     try {
-        const posts = await Post.findAll();
+        const posts = await Post.findAll({
+            order: [['createdAt', 'DESC']] // Urutkan terbaru di atas
+        });
         res.json(posts);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -13,11 +15,13 @@ export const createPost = async (req, res) => {
     try {
         const { title, content, category } = req.body;
         
-        // Simpan ke database
+        const imageName = req.file ? req.file.filename : null;
+
         const newPost = await Post.create({
             title,
             content,
-            category
+            category,
+            image: imageName
         });
 
         res.status(201).json({ 
@@ -25,7 +29,6 @@ export const createPost = async (req, res) => {
             data: newPost 
         });
     } catch (error) {
-        console.error("Error saat simpan postingan:", error.message);
         res.status(400).json({ message: error.message });
     }
 };

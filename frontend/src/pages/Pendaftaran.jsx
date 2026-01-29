@@ -15,13 +15,13 @@ const Pendaftaran = () => {
   });
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({ [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-    const response = await api.post('/auth/register-student', formData);      if (response.status === 201) {
+    const response = await api.post("/registrations", formData);      if (response.status === 201) {
         Swal.fire({
           icon: 'success',
           title: 'Pendaftaran Berhasil!',

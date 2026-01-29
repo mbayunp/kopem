@@ -61,6 +61,14 @@ const Registration = db.define(
     kartu_keluarga: {
       type: DataTypes.STRING,
       allowNull: true
+    },
+    ktp_orang_tua: {
+      type: DataTypes.STRING,
+      allowNull: true
+    },
+    foto_anak: {
+      type: DataTypes.STRING,
+      allowNull: true
     }
   },
   {

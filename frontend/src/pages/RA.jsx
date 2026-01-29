@@ -65,9 +65,13 @@ const RA = () => {
                 Pendaftaran
               </button>
               </Link>
+              <Link
+              to="/ra/id"
+            >
               <button className="border-2 border-green-600 text-green-600 px-8 py-3 rounded-2xl font-bold hover:bg-green-50 transition-all">
                 Profil Sekolah
               </button>
+              </Link>
             </div>
           </div>
           

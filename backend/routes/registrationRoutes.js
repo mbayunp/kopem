@@ -7,7 +7,7 @@ import {
   updateRegistrationStatus,
   deleteRegistration,
   upload
-} from "../controllers/registrationController.js";
+} from "../controllers/RegistrationController.js";
 
 const router = express.Router();
 
@@ -19,7 +19,9 @@ router.post(
   "/verify-berkas",
   upload.fields([
     { name: "akta", maxCount: 1 },
-    { name: "kk", maxCount: 1 }
+    { name: "kk", maxCount: 1 },
+    { name: "ktp", maxCount: 1 },
+    { name: "foto", maxCount: 1 }
   ]),
   verifyAndUpload
 );

@@ -7,9 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        'kopem-green': '#006341',
-        'kopem-light': '#008F5D',
+        kopem: {
+          dark: '#006341',
+          DEFAULT: '#008F5D',
+          light: '#F1FAF6',
+        },
       },
+      borderRadius: {
+        '4xl': '2rem',
+      }
     },
   },
   plugins: [],

@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import api from '../api/axios';
+import Swal from 'sweetalert2';
 
 const Artikel = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const baseUrl = "http://localhost:5000/uploads/";
 
   useEffect(() => {
     const fetchArticles = async () => {
       try {
-        // Mengambil data artikel dari backend
         const res = await api.get('/articles');
-        // Pastikan data yang diset adalah array
         setArticles(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error("Gagal mengambil artikel:", err);
@@ -22,45 +22,85 @@ const Artikel = () => {
     fetchArticles();
   }, []);
 
+  const handleReadMore = (art) => {
+    Swal.fire({
+      title: art.title,
+      html: `
+        <div style="text-align: left;">
+          ${art.image ? `<img src="${baseUrl}${art.image}" style="width: 100%; border-radius: 15px; margin-bottom: 20px;" />` : ''}
+          <div style="color: #666; font-size: 14px; margin-bottom: 10px;">
+            ${art.category} • ${new Date(art.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+          </div>
+          <div style="line-height: 1.8; color: #333; white-space: pre-wrap;">${art.content}</div>
+        </div>
+      `,
+      width: '800px',
+      confirmButtonColor: '#008F5D',
+      confirmButtonText: 'Selesai Membaca'
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white font-sans">
       <Navbar />
       <main className="max-w-5xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-bold text-[#006341] mb-2">Artikel Edukasi</h1>
-        <p className="text-gray-500 mb-10">Wawasan dan ilmu bermanfaat untuk keluarga besar Alkhairiyah.</p>
+        <div className="mb-12">
+          <h1 className="text-4xl font-black text-[#006341]">Artikel Edukasi</h1>
+          <p className="text-gray-500 mt-2">Wawasan dan ilmu bermanfaat untuk keluarga besar Alkhairiyah.</p>
+        </div>
 
         {loading ? (
-          <div className="flex justify-center py-10">
-            <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#008F5D]"></div>
+          <div className="flex justify-center py-20">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-[#008F5D]"></div>
           </div>
         ) : articles.length === 0 ? (
-          <div className="text-center py-20 bg-gray-50 rounded-3xl border border-dashed">
-            <p className="text-gray-500 italic">Belum ada artikel yang diterbitkan.</p>
+          <div className="text-center py-20 bg-gray-50 rounded-4xl border-2 border-dashed border-gray-200">
+            <p className="text-gray-400 italic">Belum ada artikel yang diterbitkan.</p>
           </div>
         ) : (
-          <div className="space-y-8">
+          <div className="grid gap-10">
             {articles.map((art) => (
-              <div key={art.id} className="group cursor-pointer border-b border-gray-100 pb-8 hover:bg-gray-50 transition-all px-4 rounded-xl">
-                <div className="flex items-center gap-3 mt-4">
-                  <span className="text-[10px] font-bold bg-green-100 text-[#008F5D] px-2 py-1 rounded-full uppercase tracking-wider">
-                    {art.category}
-                  </span>
-                  <span className="text-xs text-gray-400">
-                    {new Date(art.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
-                  </span>
-                </div>
-                
-                <h2 className="text-2xl font-bold text-gray-800 mt-3 group-hover:text-[#006341] transition">
-                  {art.title}
-                </h2>
-                
-                <p className="text-gray-600 mt-3 line-clamp-2 leading-relaxed">
-                  {art.content}
-                </p>
-                
-                <div className="mt-4 flex items-center text-sm font-semibold text-[#008F5D]">
-                  Baca Selengkapnya 
-                  <span className="ml-1 group-hover:ml-3 transition-all">→</span>
+              <div 
+                key={art.id} 
+                onClick={() => handleReadMore(art)}
+                className="group cursor-pointer flex flex-col md:flex-row gap-6 p-4 rounded-3xl hover:bg-green-50/50 transition-all duration-300 border border-transparent hover:border-green-100"
+              >
+                <div className="w-full md:w-64 h-44 shrink-0 overflow-hidden rounded-2xl bg-gray-100 border border-gray-100">
+                {art.image ? (
+                  <img 
+                    src={`${baseUrl}${art.image}`} 
+                    alt={art.title} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    onError={(e) => {
+                      // Jika URL gambar salah/error, ubah ke gambar placeholder
+                      e.target.onerror = null; 
+                      e.target.src = "https://placehold.co/600x400?text=Gambar+Tidak+Ditemukan";
+                    }}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-gray-300 font-bold bg-gray-50">NO IMAGE</div>
+                )}
+              </div>
+
+                {/* Content Section */}
+                <div className="flex flex-col justify-center">
+                  <div className="flex items-center gap-3">
+                    <span className="text-[10px] font-black bg-[#008F5D] text-white px-3 py-1 rounded-full uppercase tracking-widest">
+                      {art.category}
+                    </span>
+                    <span className="text-xs text-gray-400 font-medium">
+                      {new Date(art.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    </span>
+                  </div>
+                  <h2 className="text-2xl font-bold text-gray-800 mt-3 group-hover:text-[#006341] transition-colors line-clamp-2 leading-tight">
+                    {art.title}
+                  </h2>
+                  <p className="text-gray-500 mt-3 line-clamp-2 leading-relaxed text-sm">
+                    {art.content}
+                  </p>
+                  <div className="mt-4 flex items-center text-sm font-bold text-[#008F5D]">
+                    Baca Selengkapnya <span className="ml-2 group-hover:ml-4 transition-all">→</span>
+                  </div>
                 </div>
               </div>
             ))}

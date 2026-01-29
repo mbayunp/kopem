@@ -39,8 +39,8 @@ app.use("/api", paymentconfigRoutes);
 // ===== DATABASE SYNC =====
 (async () => {
   try {
-    await sequelize.sync();
-    console.log("✅ Database & Tables Synced");
+    await sequelize.sync({ alter: true }); 
+    console.log("✅ Database & Tables Synced and Updated");
 
     // ===== SAFE ROUTE DEBUG (DEV ONLY) =====
     if (process.env.NODE_ENV !== "production") {
