@@ -11,6 +11,7 @@ import Post from "./models/Post.js";
 import Article from "./models/Article.js";
 import Registration from "./models/Registration.js";
 import PaymentConfig from "./models/PaymentConfig.js";
+import Student from "./models/Student.js";
 // =====================================================
 
 import authRoutes from "./routes/authRoutes.js";
@@ -18,6 +19,7 @@ import registrationRoutes from "./routes/registrationRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
 import articleRoutes from "./routes/articleRoutes.js";
 import paymentconfigRoutes from "./routes/paymentconfigRoutes.js";
+import studentRoutes from "./routes/studentRoutes.js";
 
 const app = express();
 
@@ -35,6 +37,7 @@ app.use("/api", registrationRoutes);     // Registration & dashboard
 app.use("/api/posts", postRoutes);
 app.use("/api/articles", articleRoutes);
 app.use("/api", paymentconfigRoutes);
+app.use("/api", studentRoutes);
 
 // ===== DATABASE SYNC =====
 (async () => {
