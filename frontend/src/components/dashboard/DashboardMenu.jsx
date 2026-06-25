@@ -11,18 +11,18 @@ const DashboardMenu = ({ activeTab, setActiveTab }) => {
   ];
 
   return (
-    <div className="flex flex-wrap gap-2 mb-8 bg-white p-2 rounded-2xl shadow-sm w-fit border border-green-50">
+    <div className="flex flex-wrap gap-2 mb-8 bg-white p-2.5 rounded-3xl shadow-md w-fit border border-green-100">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           onClick={() => setActiveTab(tab.id)}
-          className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold capitalize transition-all duration-300 ${
+          className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl font-black text-sm transition-all duration-300 cursor-pointer ${
             activeTab === tab.id
-              ? 'bg-[#008F5D] text-white shadow-lg scale-105'
-              : 'text-gray-400 hover:text-[#008F5D] hover:bg-green-50'
+              ? 'bg-gradient-to-r from-[#008F5D] to-[#006341] text-white shadow-md shadow-green-100 -translate-y-0.5'
+              : 'text-gray-400 hover:text-[#008F5D] hover:bg-green-50/50'
           }`}
         >
-          <span>{tab.icon}</span>
+          <span className="text-base">{tab.icon}</span>
           {tab.label}
         </button>
       ))}

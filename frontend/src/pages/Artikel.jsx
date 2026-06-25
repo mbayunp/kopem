@@ -63,39 +63,30 @@ const Artikel = () => {
               <div 
                 key={art.id} 
                 onClick={() => handleReadMore(art)}
-                className="group cursor-pointer flex flex-col md:flex-row gap-6 p-4 rounded-3xl hover:bg-green-50/50 transition-all duration-300 border border-transparent hover:border-green-100"
+                className="group cursor-pointer flex flex-col md:flex-row gap-6 p-4 rounded-3xl hover:bg-green-50/40 transition-all duration-300 border border-transparent hover:border-green-100/60 shadow-sm hover:shadow-md"
               >
-                <div className="w-full md:w-64 h-44 shrink-0 overflow-hidden rounded-2xl bg-gray-100 border border-gray-100">
-                {art.image ? (
+                <div className="w-full md:w-64 h-44 shrink-0 overflow-hidden rounded-2xl bg-gray-100 border border-green-50">
                   <img 
-                    src={`${baseUrl}${art.image}`} 
+                    src={`https://placehold.co/600x400/006341/ffffff?text=${art.category}`} 
                     alt={art.title} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    onError={(e) => {
-                      // Jika URL gambar salah/error, ubah ke gambar placeholder
-                      e.target.onerror = null; 
-                      e.target.src = "https://placehold.co/600x400?text=Gambar+Tidak+Ditemukan";
-                    }}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-300 font-bold bg-gray-50">NO IMAGE</div>
-                )}
-              </div>
+                </div>
 
                 {/* Content Section */}
-                <div className="flex flex-col justify-center">
+                <div className="flex flex-col justify-center grow">
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] font-black bg-[#008F5D] text-white px-3 py-1 rounded-full uppercase tracking-widest">
                       {art.category}
                     </span>
-                    <span className="text-xs text-gray-400 font-medium">
+                    <span className="text-xs text-gray-400 font-bold">
                       {new Date(art.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   </div>
-                  <h2 className="text-2xl font-bold text-gray-800 mt-3 group-hover:text-[#006341] transition-colors line-clamp-2 leading-tight">
+                  <h2 className="text-2xl font-black text-gray-800 mt-3 group-hover:text-[#006341] transition-colors line-clamp-2 leading-tight">
                     {art.title}
                   </h2>
-                  <p className="text-gray-500 mt-3 line-clamp-2 leading-relaxed text-sm">
+                  <p className="text-gray-500 mt-2 line-clamp-2 leading-relaxed text-sm font-medium">
                     {art.content}
                   </p>
                   <div className="mt-4 flex items-center text-sm font-bold text-[#008F5D]">

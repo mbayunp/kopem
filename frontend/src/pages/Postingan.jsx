@@ -62,17 +62,17 @@ const Postingan = () => {
               <div 
                 key={post.id} 
                 onClick={() => handleReadPost(post)}
-                className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer group"
+                className="bg-white rounded-[2rem] overflow-hidden shadow-md shadow-[#006341]/5 border border-green-100/60 transition-all duration-300 hover:shadow-2xl hover:border-[#008F5D]/30 hover:-translate-y-2 cursor-pointer group"
               >
                 {/* Image Section */}
-                <div className="h-56 w-full relative overflow-hidden bg-gray-100">
-                  {post.image ? (
-                    <img src={`${baseUrl}${post.image}`} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-green-50 text-green-200 font-black text-4xl">MI/RA</div>
-                  )}
+                <div className="h-56 w-full relative overflow-hidden bg-gray-100 border-b border-green-50">
+                  <img 
+                    src={`https://placehold.co/600x400/008f5d/ffffff?text=${post.category}`} 
+                    alt={post.title} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-white/90 backdrop-blur-sm text-[#006341] text-[10px] font-black px-3 py-1 rounded-lg shadow-sm uppercase tracking-widest">
+                    <span className="bg-white/90 backdrop-blur-sm text-[#006341] text-[10px] font-black px-3 py-1.5 rounded-xl shadow-sm uppercase tracking-widest">
                       {post.category}
                     </span>
                   </div>

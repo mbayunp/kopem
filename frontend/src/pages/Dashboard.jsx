@@ -13,23 +13,29 @@ import StudentTable from '../components/dashboard/StudentTable';
 
 // Fungsi download global
 window.downloadFile = async (fileName, type, studentName) => {
-  const baseUrl = "http://localhost:5000/uploads/";
-  const fileUrl = `${baseUrl}${fileName}`;
-  
   try {
-    const response = await fetch(fileUrl);
-    const blob = await response.blob();
+    const mockContent = `BERKAS VERIFIKASI PPDB YAYASAN HIDAYATUL MUBTADIIN\n==================================================\n\nNama Calon Murid : ${studentName}\nTipe Dokumen     : ${type.toUpperCase().replace('_', ' ')}\nNama File Mock   : ${fileName}\n\nDokumen ini merupakan simulasi dokumen terunggah pada sistem demo.`;
+    const blob = new Blob([mockContent], { type: 'text/plain' });
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
     
-    const formattedName = `${studentName.replace(/\s+/g, '_')}_${type}`;
+    const formattedName = `${studentName.replace(/\s+/g, '_')}_${type}.txt`;
     link.setAttribute('download', formattedName);
     
     document.body.appendChild(link);
     link.click();
     link.parentNode.removeChild(link);
     window.URL.revokeObjectURL(url);
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Unduhan Berhasil',
+      text: `Berkas ${type.toUpperCase().replace('_', ' ')} berhasil diunduh (Simulasi Offline).`,
+      confirmButtonColor: '#008F5D',
+      timer: 2000,
+      showConfirmButton: false
+    });
   } catch (error) {
     console.error("Download error:", error);
     Swal.fire('Gagal', 'File tidak dapat diunduh.', 'error');
@@ -192,27 +198,25 @@ const Dashboard = () => {
   };
 
   const handleViewDocs = (reg) => {
-    const baseUrl = "http://localhost:5000/uploads/";
-    
     Swal.fire({
-      title: `Berkas: ${reg.nama_anak}`,
+      title: `Berkas Pendaftaran: ${reg.nama_anak}`,
       width: '1100px',
       html: `
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; margin-top: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; margin-top: 20px; font-family: sans-serif;">
           ${['foto_anak', 'ktp_orang_tua', 'akta_kelahiran', 'kartu_keluarga'].map(key => `
-            <div style="background: #f9f9f9; padding: 15px; border-radius: 20px; border: 1px solid #eee;">
-              <p style="font-weight: bold; margin-bottom: 10px; color: #006341; text-transform: uppercase; font-size: 11px;">
+            <div style="background: #f1faf6; padding: 20px; border-radius: 24px; border: 1px solid #d1fae5; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+              <p style="font-weight: 800; margin-bottom: 12px; color: #006341; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">
                 ${key.replace('_', ' ')}
               </p>
               ${reg[key] 
                 ? `
-                  <img src="${baseUrl}${reg[key]}" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; border: 2px solid #fff;" />
+                  <img src="https://placehold.co/400x500/008f5d/ffffff?text=${key.toUpperCase().replace('_', '+')}" style="width: 100%; height: 160px; object-fit: contain; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);" />
                   <button onclick="window.downloadFile('${reg[key]}', '${key.split('_')[0]}', '${reg.nama_anak}')" 
-                          style="margin-top: 15px; background: #008F5D; color: white; border: none; padding: 10px; cursor: pointer; font-weight: bold; width: 100%; border-radius: 10px; transition: 0.3s;">
-                    📥 Download
+                          style="margin-top: 15px; background: #008F5D; color: white; border: none; padding: 12px; cursor: pointer; font-weight: bold; width: 100%; border-radius: 14px; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0, 143, 93, 0.15);">
+                    📥 Unduh Berkas
                   </button>
                 `
-                : `<div style="height:160px; display:flex; align-items:center; justify-content:center; color:#ccc; font-style: italic;">Belum Upload</div>`
+                : `<div style="height:160px; display:flex; align-items:center; justify-content:center; color:#9ca3af; font-style: italic; background:#f9fafb; border: 2px dashed #e5e7eb; border-radius: 12px;">Belum Diunggah</div>`
               }
             </div>
           `).join('')}

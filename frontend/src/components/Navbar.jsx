@@ -8,7 +8,7 @@ const Navbar = () => {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="bg-white sticky top-0 z-[100] shadow-sm">
+    <nav className="bg-white/85 backdrop-blur-md sticky top-0 z-[100] shadow-sm border-b border-green-100/50">
       <div className="flex justify-between items-center px-6 md:px-12 py-5">
         
         {/* Brand Logo & Name */}
